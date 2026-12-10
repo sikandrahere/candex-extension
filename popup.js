@@ -1,10 +1,9 @@
-const DEFAULT_API_URL = 'https://candex-backend.onrender.com/api/v1';
+const API_BASE_URL = 'https://candex-backend.onrender.com/api/v1';
 
 const loginBox = document.getElementById('loginBox');
 const actionBox = document.getElementById('actionBox');
 const statusEl = document.getElementById('status');
 const userBadge = document.getElementById('userBadge');
-const apiUrlInput = document.getElementById('apiUrl');
 
 function setStatus(msg, ok = true) {
   statusEl.textContent = msg;
@@ -12,11 +11,11 @@ function setStatus(msg, ok = true) {
 }
 
 async function getConfig() {
-  const cfg = await chrome.storage.local.get(['jh_token', 'jh_user', 'jh_api_url']);
+  const cfg = await chrome.storage.local.get(['jh_token', 'jh_user']);
   return {
     jh_token: cfg.jh_token || '',
     jh_user: cfg.jh_user || null,
-    jh_api_url: (cfg.jh_api_url || DEFAULT_API_URL).replace(/\/+$/, ''),
+    jh_api_url: API_BASE_URL,
   };
 }
 
@@ -30,8 +29,7 @@ async function parseJsonSafe(resp) {
 }
 
 async function renderAuth() {
-  const { jh_token, jh_user, jh_api_url } = await getConfig();
-  apiUrlInput.value = jh_api_url || DEFAULT_API_URL;
+  const { jh_token, jh_user } = await getConfig();
   if (jh_token && jh_user) {
     loginBox.style.display = 'none';
     actionBox.style.display = 'block';
@@ -43,7 +41,6 @@ async function renderAuth() {
 }
 
 document.getElementById('loginBtn').addEventListener('click', async () => {
-  const apiUrl = (apiUrlInput.value.trim() || DEFAULT_API_URL).replace(/\/+$/, '');
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
 
@@ -53,7 +50,7 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
 
   try {
     setStatus('Signing in...', true);
-    const resp = await fetch(`${apiUrl}/auth/login`, {
+    const resp = await fetch(`${API_BASE_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
@@ -64,7 +61,6 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
     await chrome.storage.local.set({
       jh_token: data.accessToken,
       jh_user: data.user,
-      jh_api_url: apiUrl,
     });
     setStatus('Signed in!', true);
     renderAuth();
