@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Candex — 1-Click Job Importer & Auto-Fill",
+  "version": "1.0.1",
+  "description": "Import jobs from LinkedIn, Naukri, Indeed, or Wellfound into Candex and auto-fill applications.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://candex-backend.onrender.com/*",
+    "http://localhost:5000/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Candex",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Candex</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 352px;
+        font-family: system-ui, -apple-system, sans-serif;
+        margin: 0;
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      .header {
+        background: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+        color: #ffffff;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+      }
+      .brand h1 {
+        font-size: 15px;
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .brand p {
+        font-size: 11px;
+        margin: 1px 0 0;
+        color: #cbd5e1;
+      }
+      .dash-link {
+        font-size: 11px;
+        font-weight: 600;
+        color: #67e8f9;
+        text-decoration: none;
+        border: 1px solid rgba(103, 232, 249, 0.35);
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+      .dash-link:hover {
+        background: rgba(103, 232, 249, 0.12);
+      }
+      .container {
+        padding: 12px 14px 14px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #475569;
+      }
+      input {
+        width: 100%;
+        padding: 8px 10px;
+        margin-bottom: 9px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        font-size: 12px;
+        outline: none;
+      }
+      input:focus {
+        border-color: #4f46e5;
+      }
+      button {
+        width: 100%;
+        padding: 9px 10px;
+        border: none;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 5px;
+        transition: opacity 0.15s ease;
+      }
+      button:hover {
+        opacity: 0.93;
+      }
+      .btn-primary {
+        background: #4f46e5;
+        color: #ffffff;
+      }
+      .btn-secondary {
+        background: #0d9488;
+        color: #ffffff;
+      }
+      .btn-ghost {
+        background: #e2e8f0;
+        color: #334155;
+      }
+      .user-badge {
+        font-size: 12px;
+        font-weight: 600;
+        margin: 0 0 8px;
+        padding: 7px 9px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        color: #1e293b;
+      }
+      #status {
+        font-size: 12px;
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-radius: 7px;
+        display: none;
+        line-height: 1.4;
+      }
+      #status.ok {
+        display: block;
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+      #status.err {
+        display: block;
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Candex" />
+        <div>
+          <h1>Candex</h1>
+          <p>1-Click Job Importer</p>
+        </div>
+      </div>
+      <a class="dash-link" href="https://ckndr-candex.vercel.app" target="_blank" rel="noopener noreferrer">
+        Open App
+      </a>
+    </div>
+
+    <div class="container">
+      <div id="loginBox" class="card">
+        <label for="apiUrl">Backend API URL</label>
+        <input id="apiUrl" type="text" value="https://candex-backend.onrender.com/api/v1" />
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" />
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••" />
+        <button id="loginBtn" class="btn-primary">Sign In</button>
+      </div>
+
+      <div id="actionBox" class="card" style="display: none">
+        <p id="userBadge" class="user-badge"></p>
+        <button id="importBtn" class="btn-primary">Import Current Job &amp; Score</button>
+        <button id="autofillBtn" class="btn-secondary">Auto-Fill Application Form</button>
+        <button id="logoutBtn" class="btn-ghost">Sign Out</button>
+      </div>
+
+      <div id="status"></div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
